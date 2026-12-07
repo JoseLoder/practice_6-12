@@ -36,11 +36,11 @@ Revisa mis mensajes de commit y corrígeme si el tipo o la forma no son los adec
 - Estructura: `api/` y `web/` en la misma carpeta
 
 ## El proyecto
-Una API de tareas (id, título, completada, fecha de creación) y una pantalla en React.
+Una API de tasks (id, title, completed, creation date) y una pantalla en React.
 
 ## Plan (una sesión de unas 2 horas por paso)
-1. API en memoria con TDD: GET /tareas y POST /tareas.
-2. GET /tareas/:id, PUT y DELETE, validación y errores (400 si faltan datos, 404 si no existe).
+1. API en memoria con TDD: GET /tasks y POST /tasks.
+2. GET /tasks/:id, PUT y DELETE, validación y errores (400 si faltan datos, 404 si no existe).
 3. PostgreSQL: tabla, conexión con pg y los tests contra la base de datos de pruebas en Docker.
 4. React: lista y formulario que llaman a la API.
 5. Repetir el backend desde cero y cronometrado. Objetivo: unos 90 minutos.
