@@ -7,6 +7,11 @@ app.use(express.json())
 let taskCounter = 0
 let tasks = []
 
+const resetTasks = () => {
+    taskCounter = 0
+    tasks = []
+}
+
 app.get('/tasks', (req, res) => {
     res.json(tasks)
 })
@@ -22,4 +27,4 @@ app.post('/tasks', (req, res) => {
     res.status(201).json(task)
 })
 
-export {app}
+export {app, resetTasks}

@@ -1,7 +1,8 @@
-import {describe, it, expect} from 'vitest'
+import { beforeEach, describe, it, expect} from 'vitest'
 import request from 'supertest'
-import {app} from '../src/app.js'
+import {app, resetTasks} from '../src/app.js'
 
+beforeEach(resetTasks)
 
 describe('GET /tasks', () => {
     it('returns an empty array when there are no tasks', async () => {
