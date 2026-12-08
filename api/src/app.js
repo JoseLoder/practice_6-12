@@ -5,9 +5,10 @@ const app = express()
 app.use(express.json())
 
 let taskCounter = 0
+let tasks = []
 
 app.get('/tasks', (req, res) => {
-    res.json([])
+    res.json(tasks)
 })
 
 app.post('/tasks', (req, res) => {
@@ -17,7 +18,7 @@ app.post('/tasks', (req, res) => {
         completed: false,
         createdAt: new Date()
     }
-    
+    tasks.push(task)
     res.status(201).json(task)
 })
 

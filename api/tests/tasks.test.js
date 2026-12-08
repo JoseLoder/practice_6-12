@@ -11,6 +11,26 @@ describe('GET /tasks', () => {
         expect(res.status).toBe(200)
         expect(res.body).toEqual([])
     })
+    it('returns the created tasks', async () => {
+        // Arrange
+        const acceptedTask = {
+            title: "Accepted Task"
+        }
+        const expectedTask = {
+            id: expect.any(Number),
+            title: acceptedTask.title,
+            completed: false,
+            createdAt: expect.any(String)
+        }
+        await request(app).post('/tasks').send(acceptedTask)
+        // Act
+        const res = await request(app).get('/tasks')
+        // Assert
+        expect(res.status).toBe(200)
+        expect(res.body).toContainEqual(
+            expect.objectContaining(expectedTask)
+        )
+    })
 })
 
 describe('POST /tasks', () => {
