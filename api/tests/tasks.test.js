@@ -53,3 +53,15 @@ describe('POST /tasks', () => {
         expect(res.body).toMatchObject(expectedTask)
     })
 })
+
+describe('GET /tasks/:id', () => {
+    it('returns the task with the given id', async () => {
+        // Arrange
+        const createRes = await request(app).post('/tasks').send({title: "Accepted Task"})
+        // Act
+        const res = await request(app).get(`/tasks/${createRes.body.id}`)
+        // Assert
+        expect(res.status).toBe(200)
+        expect(res.body).toEqual(createRes.body)
+    })
+})

@@ -27,4 +27,10 @@ app.post('/tasks', (req, res) => {
     res.status(201).json(task)
 })
 
+app.get('/tasks/:id', (req, res) => {
+    const task = tasks.find(t => t.id === parseInt(req.params.id))
+    if(!task) res.status(404).json({message: 'task dont found'})
+    res.status(200).json(task)
+})
+
 export {app, resetTasks}
