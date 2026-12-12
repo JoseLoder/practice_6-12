@@ -42,4 +42,16 @@ app.get('/tasks/:id', (req, res) => {
     res.json(task)
 })
 
+app.put('/tasks/:id', (req, res) => {
+    const id = Number(req.params.id)
+    const taskIndex = tasks.findIndex(t => t.id === id)
+    const task = {
+        ...tasks[taskIndex],
+        title: req.body.title,
+        completed: req.body.completed
+    }
+    tasks[taskIndex] = task
+    res.json(tasks[taskIndex])
+})
+
 export {app, resetTasks}

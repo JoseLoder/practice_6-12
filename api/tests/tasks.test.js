@@ -78,5 +78,42 @@ describe('GET /tasks/:id', () => {
         expect(res.status).toBe(400)
         expect(res.body).toEqual({message:"invalid id"})
     })
+})
 
+describe('PUT /tasks/:id', () =>{
+    it('updates the task with the given id', async () => {
+        // Arrange
+        const createRes = await request(app).post('/tasks').send({title: "New Task"})
+        const changes = {
+            title: "Update Task",
+            completed: true
+        }
+        const expectedTask = {
+            ...createRes.body,
+            ...changes
+        }
+        // Act
+        const res = await request(app).put(`/tasks/${createRes.body.id}`).send(changes)
+        // Assert
+        expect(res.status).toBe(200)
+        expect(res.body).toEqual(expectedTask)
+    })
+    it('persists the changes', async () => {
+        // Arrange
+        const createRes = await request(app).post('/tasks').send({title: 'New Task'})
+        const changes = {
+            title: 'Updated task',
+            completed: true
+        }
+        const expectedTask = {
+            ...createRes.body,
+            ...changes
+        }
+        // Act
+        await request(app).put(`/tasks/${createRes.body.id}`).send(changes)
+        // Assert
+        const res = await request(app).get(`/tasks/${createRes.body.id}`)
+        expect(res.body).toEqual(expectedTask)
+    
+    })
 })
