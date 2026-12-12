@@ -114,6 +114,31 @@ describe('PUT /tasks/:id', () =>{
         // Assert
         const res = await request(app).get(`/tasks/${createRes.body.id}`)
         expect(res.body).toEqual(expectedTask)
-    
+    })
+    it.for([2, 999])('returns 404 when the task %i does not exist', async (id) => {
+        // Arrange 
+        await request(app).post('/tasks').send({title: 'New Task'})
+        const changes = {
+            title: 'Update Task',
+            completed: true
+        }
+        // Act
+        const res = await request(app).put(`/tasks/${id}`).send(changes)
+        // Assert
+        expect(res.status).toBe(404)
+        expect(res.body).toEqual({message: "task not found"})
+    })
+    it.for([0, '1abc', -2, 'as', 1.5])('returns 400 when id is not valid (%s)', async (id) => {
+        // Arrange
+        await request(app).post('/tasks').send({title: 'New Task'})
+        const changes = {
+            title: 'Update Task',
+            completed: true
+        }
+        // Act
+        const res = await request(app).put(`/tasks/${id}`).send(changes)
+        // Assert
+        expect(res.status).toBe(400)
+        expect(res.body).toEqual({message: 'invalid id'})
     })
 })

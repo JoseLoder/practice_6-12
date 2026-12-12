@@ -44,7 +44,14 @@ app.get('/tasks/:id', (req, res) => {
 
 app.put('/tasks/:id', (req, res) => {
     const id = Number(req.params.id)
+        if(
+        id < 1 || 
+        !Number.isInteger(id) 
+    ){
+        return res.status(400).json({message: "invalid id"})
+    } 
     const taskIndex = tasks.findIndex(t => t.id === id)
+    if(taskIndex === -1) return res.status(404).json({message: 'task not found'})
     const task = {
         ...tasks[taskIndex],
         title: req.body.title,
