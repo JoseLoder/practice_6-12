@@ -64,4 +64,19 @@ describe('GET /tasks/:id', () => {
         expect(res.status).toBe(200)
         expect(res.body).toEqual(createRes.body)
     })
+    it.for([2, 999])('returns 404 when task %i does not exist', async (id) => {
+        // Arrange & Act
+        const res = await request(app).get(`/tasks/${id}`)
+        //Assert
+        expect(res.status).toBe(404)
+        expect(res.body).toEqual({message: 'task not found'})
+    })
+    it.for([0, -1, 1.5, 'abc', '1abc'])('returns 400 when id is not valid (%s)', async (id) => {
+        // Arrange & Act
+        const res = await request(app).get(`/tasks/${id}`)
+        // Assert
+        expect(res.status).toBe(400)
+        expect(res.body).toEqual({message:"invalid id"})
+    })
+
 })

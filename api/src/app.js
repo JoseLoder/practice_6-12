@@ -28,8 +28,17 @@ app.post('/tasks', (req, res) => {
 })
 
 app.get('/tasks/:id', (req, res) => {
-    const task = tasks.find(t => t.id === parseInt(req.params.id))
+    const id = Number(req.params.id)
+    if(
+        id < 1 || 
+        !Number.isInteger(id) 
+    ){
+        return res.status(400).json({message: "invalid id"})
+    } 
+
+    const task = tasks.find(t => t.id === id)
     if(!task) return res.status(404).json({message: 'task not found'})
+
     res.json(task)
 })
 
