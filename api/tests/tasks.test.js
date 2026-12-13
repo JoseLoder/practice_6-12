@@ -142,3 +142,45 @@ describe('PUT /tasks/:id', () =>{
         expect(res.body).toEqual({message: 'invalid id'})
     })
 })
+
+describe('DELETE /tasks/:id', () => {
+    it('deletes the task with the given id', async () => {
+        // Arrange
+        const createRes = await request(app).post('/tasks').send({title: 'New task'})
+        // Act
+        const res = await request(app).delete(`/tasks/${createRes.body.id}`)
+        // Assert
+        expect(res.status).toBe(204)
+        expect(res.body).toEqual({})
+    })
+    it('removes the task so it can no longer be fetched', async () => {
+        // Arrange
+        const createRes = await request(app).post('/tasks').send({title: 'New task'})
+        // Act
+        await request(app).delete(`/tasks/${createRes.body.id}`)
+        // Assert
+        const res = await request(app).get(`/tasks/${createRes.body.id}`)
+        expect(res.status).toBe(404)
+        expect(res.body).toEqual({message: 'task not found'})
+    })
+    it.for([2, 999])('returns 404 when the task %i does not exist', async (id) => {
+        // Arrange
+        const createRes = await request(app).post('/tasks').send({title: 'New Task'})
+        // Act
+        const res = await request(app).delete(`/tasks/${id}`)
+        const verifyTask = await request(app).get(`/tasks/${createRes.body.id}`)
+        // Assert
+        expect(res.status).toBe(404)
+        expect(res.body).toEqual({message: 'task not found'})
+
+        expect(verifyTask.status).toBe(200)
+        expect(verifyTask.body).toEqual(createRes.body)
+    })
+    it.for([0, '1abc', -2, 'as', 1.5])('return 400 when id not is valid (%s)', async (id) => {
+        //Arrange & Act
+        const res = await request(app).delete(`/tasks/${id}`)
+        // Assert
+        expect(res.status).toBe(400)
+        expect(res.body).toEqual({message: 'invalid id'})
+    })
+})

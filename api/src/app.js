@@ -62,5 +62,13 @@ app.put('/tasks/:id', validateId, (req, res) => {
     res.json(tasks[taskIndex])
 })
 
+app.delete('/tasks/:id', validateId, (req, res) => {
+    const taskIndex = tasks.findIndex(t => t.id === req.taskId)
+    if(taskIndex === -1) return res.status(404).json({message: 'task not found'})
+
+    tasks.splice(taskIndex, 1)
+    res.status(204).end()
+})
+
 
 export { app, resetTasks }
