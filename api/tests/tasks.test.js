@@ -56,7 +56,7 @@ describe('POST /tasks', () => {
         {},
         { title: "" },
         { title: "  " },
-        { title: 123 },
+        { title: 123 }, 
         { title: null }
     ])('returns 400 when the body is not valid (%s)', async (body) => {
         // Arrange & Act

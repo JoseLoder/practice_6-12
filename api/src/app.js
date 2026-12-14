@@ -1,5 +1,5 @@
 import express from 'express'
-
+import { validateId, validateTitle } from './middlewares/validate.middleware.js'
 const app = express()
 
 app.use(express.json())
@@ -10,32 +10,6 @@ let tasks = []
 const resetTasks = () => {
     taskCounter = 0
     tasks = []
-}
-
-const validateId = (req, res, next) => {
-    const id = Number(req.params.id)
-
-    if (
-        id < 1 ||
-        !Number.isInteger(id)
-    ) {
-        return res.status(400).json({ message: "invalid id" })
-    }
-
-    req.taskId = id
-    next()
-}
-
-const validateTitle = (req, res, next) => {
-    const title = req.body.title
-
-    if (
-        typeof title !== 'string' ||
-        !title.trim()
-    ) return res.status(400).json({ message: "invalid title" })
-
-    req.title = title.trim()
-    next()
 }
 
 app.get('/tasks', (req, res) => {
