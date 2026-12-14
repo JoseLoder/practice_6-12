@@ -47,5 +47,5 @@ Una API de tasks (id, title, completed, creation date) y una pantalla en React.
 6. Simulacro: me das un enunciado y un tiempo, como en una prueba real, y luego revisas mi código.
 
 ## Empezamos
-Estamos en el paso 2. El paso 1 está terminado (GET y POST /tasks en memoria, tests aislados con beforeEach y resetTasks).
+Estamos en el paso 3. El paso 2 está terminado (CRUD completo en memoria, middlewares de validación en src/middlewares, 47 tests).
 Cuando cambiemos de paso, actualiza la línea "Estamos en el paso…" de este archivo.
