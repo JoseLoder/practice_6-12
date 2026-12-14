@@ -26,14 +26,27 @@ const validateId = (req, res, next) => {
     next()
 }
 
+const validateTitle = (req, res, next) => {
+    const title = req.body.title
+
+    if (
+        typeof title !== 'string' ||
+        !title.trim()
+    ) return res.status(400).json({ message: "invalid title" })
+
+    req.title = title.trim()
+    next()
+}
+
 app.get('/tasks', (req, res) => {
     res.json(tasks)
 })
 
-app.post('/tasks', (req, res) => {
+app.post('/tasks', validateTitle, (req, res) => {
+
     const task = {
         id: taskCounter += 1,
-        title: req.body.title,
+        title: req.title,
         completed: false,
         createdAt: new Date()
     }
@@ -64,7 +77,7 @@ app.put('/tasks/:id', validateId, (req, res) => {
 
 app.delete('/tasks/:id', validateId, (req, res) => {
     const taskIndex = tasks.findIndex(t => t.id === req.taskId)
-    if(taskIndex === -1) return res.status(404).json({message: 'task not found'})
+    if (taskIndex === -1) return res.status(404).json({ message: 'task not found' })
 
     tasks.splice(taskIndex, 1)
     res.status(204).end()
