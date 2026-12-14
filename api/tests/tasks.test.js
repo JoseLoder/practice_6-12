@@ -168,15 +168,15 @@ describe('DELETE /tasks/:id', () => {
         const createRes = await request(app).post('/tasks').send({title: 'New Task'})
         // Act
         const res = await request(app).delete(`/tasks/${id}`)
-        const verifyTask = await request(app).get(`/tasks/${createRes.body.id}`)
         // Assert
         expect(res.status).toBe(404)
         expect(res.body).toEqual({message: 'task not found'})
-
-        expect(verifyTask.status).toBe(200)
-        expect(verifyTask.body).toEqual(createRes.body)
+        
+        const getRes = await request(app).get(`/tasks/${createRes.body.id}`)
+        expect(getRes.status).toBe(200)
+        expect(getRes.body).toEqual(createRes.body)
     })
-    it.for([0, '1abc', -2, 'as', 1.5])('return 400 when id not is valid (%s)', async (id) => {
+    it.for([0, '1abc', -2, 'as', 1.5])('returns 400 when id is not valid (%s)', async (id) => {
         //Arrange & Act
         const res = await request(app).delete(`/tasks/${id}`)
         // Assert
