@@ -173,6 +173,33 @@ describe('PUT /tasks/:id', () => {
         expect(res.status).toBe(400)
         expect(res.body).toEqual({ message: 'invalid id' })
     })
+    it.for([
+        { message: "invalid title" },
+        { message: "invalid title", completed: true },
+        { message: "invalid title", title: "", completed: true },
+        { message: "invalid title", title: "  ", completed: true },
+        { message: "invalid title", title: 123, completed: true },
+        { message: "invalid title", title: null, completed: true },
+        { message: "invalid completed", title: 'Update Task' },
+        { message: "invalid completed", title: 'Update Task', completed: "" },
+        { message: "invalid completed", title: 'Update Task', completed: "  " },
+        { message: "invalid completed", title: 'Update Task', completed: 123 },
+        { message: "invalid completed", title: 'Update Task', completed: null },
+        { message: "invalid completed", title: 'Update Task', completed: "true" }
+    ])('returns 400 when the body is not valid (%s)', async ({ message, ...body }) => {
+        // Arrange
+        const sendTask = { title: 'New Task' }
+        const createRes = await request(app).post('/tasks').send(sendTask)
+        // Act
+        const res = await request(app).put(`/tasks/${createRes.body.id}`).send(body)
+        // Assert
+        expect(res.status).toBe(400)
+        expect(res.body).toEqual({ message })
+
+        const getRes = await request(app).get(`/tasks/${createRes.body.id}`)
+        expect(getRes.status).toBe(200)
+        expect(getRes.body).toEqual(createRes.body)
+    })
 })
 
 describe('DELETE /tasks/:id', () => {

@@ -1,5 +1,5 @@
 import express from 'express'
-import { validateId, validateTitle } from './middlewares/validate.middleware.js'
+import { validateCompleted, validateId, validateTitle } from './middlewares/validate.middleware.js'
 const app = express()
 
 app.use(express.json())
@@ -35,14 +35,14 @@ app.get('/tasks/:id', validateId, (req, res) => {
     res.json(task)
 })
 
-app.put('/tasks/:id', validateId, (req, res) => {
+app.put('/tasks/:id', validateId, validateTitle, validateCompleted, (req, res) => {
     const taskIndex = tasks.findIndex(t => t.id === req.taskId)
     if (taskIndex === -1) return res.status(404).json({ message: 'task not found' })
 
     const task = {
         ...tasks[taskIndex],
-        title: req.body.title,
-        completed: req.body.completed
+        title: req.title,
+        completed: req.completed
     }
 
     tasks[taskIndex] = task

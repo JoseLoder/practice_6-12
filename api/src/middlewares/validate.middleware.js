@@ -24,4 +24,14 @@ const validateTitle = (req, res, next) => {
     next()
 }
 
-export { validateId, validateTitle }
+const validateCompleted = (req, res, next) => {
+    const completed = req.body.completed
+    if (
+        typeof completed !== "boolean"
+    ) return res.status(400).json({ message: "invalid completed" })
+
+    req.completed = completed
+    next()
+}
+
+export { validateId, validateTitle, validateCompleted }
