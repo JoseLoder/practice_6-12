@@ -17,7 +17,7 @@ describe('GET /tasks', () => {
         const acceptedTask = {
             title: "Accepted Task"
         }
-        const expectedTask = {
+        const expectedTitle = {
             id: expect.any(Number),
             title: acceptedTask.title,
             completed: false,
@@ -29,7 +29,7 @@ describe('GET /tasks', () => {
         // Assert
         expect(res.status).toBe(200)
         expect(res.body).toContainEqual(
-            expect.objectContaining(expectedTask)
+            expect.objectContaining(expectedTitle)
         )
     })
 })
@@ -40,7 +40,7 @@ describe('POST /tasks', () => {
         const acceptedTask = {
             title: "Accepted Task"
         }
-        const expectedTask = {
+        const expectedTitle = {
             id: expect.any(Number),
             title: acceptedTask.title,
             completed: false,
@@ -50,13 +50,13 @@ describe('POST /tasks', () => {
         const res = await request(app).post('/tasks').send(acceptedTask)
         // Assert
         expect(res.status).toBe(201)
-        expect(res.body).toMatchObject(expectedTask)
+        expect(res.body).toMatchObject(expectedTitle)
     })
     it.for([
         {},
         { title: "" },
         { title: "  " },
-        { title: 123 }, 
+        { title: 123 },
         { title: null }
     ])('returns 400 when the body is not valid (%s)', async (body) => {
         // Arrange & Act
@@ -69,7 +69,20 @@ describe('POST /tasks', () => {
         expect(getRes.status).toBe(200)
         expect(getRes.body).toEqual([])
     })
+    it('trims the title before saving it', async () => {
+        // Arrange
+        const rawTitle = "   New Task  "
+        const expectedTitle = "New Task"
+        // Act
+        const res = await request(app).post('/tasks').send({ title: rawTitle })
+        // Assert
+        expect(res.status).toBe(201)
+        expect(res.body.title).toEqual(expectedTitle)
 
+        const getRes = await request(app).get(`/tasks/${res.body.id}`)
+        expect(getRes.status).toBe(200)
+        expect(getRes.body.title).toEqual(expectedTitle)
+    })
 
 })
 
@@ -107,7 +120,7 @@ describe('PUT /tasks/:id', () => {
             title: "Update Task",
             completed: true
         }
-        const expectedTask = {
+        const expectedTitle = {
             ...createRes.body,
             ...changes
         }
@@ -115,7 +128,7 @@ describe('PUT /tasks/:id', () => {
         const res = await request(app).put(`/tasks/${createRes.body.id}`).send(changes)
         // Assert
         expect(res.status).toBe(200)
-        expect(res.body).toEqual(expectedTask)
+        expect(res.body).toEqual(expectedTitle)
     })
     it('persists the changes', async () => {
         // Arrange
@@ -124,7 +137,7 @@ describe('PUT /tasks/:id', () => {
             title: 'Updated task',
             completed: true
         }
-        const expectedTask = {
+        const expectedTitle = {
             ...createRes.body,
             ...changes
         }
@@ -132,7 +145,7 @@ describe('PUT /tasks/:id', () => {
         await request(app).put(`/tasks/${createRes.body.id}`).send(changes)
         // Assert
         const res = await request(app).get(`/tasks/${createRes.body.id}`)
-        expect(res.body).toEqual(expectedTask)
+        expect(res.body).toEqual(expectedTitle)
     })
     it.for([2, 999])('returns 404 when the task %i does not exist', async (id) => {
         // Arrange 
